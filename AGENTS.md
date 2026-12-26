@@ -1,6 +1,6 @@
 # deck
 
-@CONTRIBUTING.md
+See [CONTRIBUTING](CONTRIBUTING.md) for local checks and PR preparation.
 
 Terminal slide presenter built with [Bubbletea v2](https://charm.land/bubbletea). Present markdown files as navigable slide decks with live hot reload, progressive reveal, column layouts, code execution, and vim-style navigation.
 
@@ -56,15 +56,10 @@ Version info (`Version`, `Commit`, `Date`) is injected into `internal/version` v
 
 ## Slide Format
 
-See the README for slide format and frontmatter options. Parsing lives in `internal/parse`; frontmatter fields map to `internal/model.Frontmatter`.
+For slide syntax and frontmatter, start with the [embedded tutorial](tutorial.md)
+and the [format reference](README.md#slide-format). Parsing lives in
+`internal/parse`; frontmatter fields map to `internal/model.Frontmatter`.
 
-## Hooks
-
-Hooks are configured in `.claude/hooks/`.
-
-- `session-start.sh` — Installs Go and golangci-lint in Claude Code Web ephemeral containers.
-- `pre-tool-use.sh` — Logs tool calls for auditing (only when `$CLAUDE_PROJECT_DIR` is set).
-- `post-tool-use.sh` — Runs `gofmt` on any `.go` files modified by the Write or Edit tools.
-- `stop.sh` — Runs `go vet ./...` and `golangci-lint run ./...` after each Claude response; exits 2 on issues (blocking).
-- `subagent-stop.sh` — Stub for subagent coordination.
-- `session-end.sh` — Stub for session cleanup.
+For navigation, layout, or rendering changes, run the [demo check](CONTRIBUTING.md#terminal-verification).
+Capture and inspect the changed terminal view with safe data and embed it in the PR
+description before review, or report why you couldn't and give reproduction steps.

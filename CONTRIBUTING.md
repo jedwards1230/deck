@@ -32,6 +32,35 @@ golangci-lint run ./...
 gofmt -l -w .
 ```
 
+## Terminal verification
+
+From the repo root, run `make run` in a terminal at about 100×30. This opens
+[`examples/demo.md`](examples/demo.md); don't use `Ctrl+E` for this check.
+
+1. Press `l` to enter **Features**. The heading starts alone. Press `l` three
+   more times: expect one new bullet per press, with earlier bullets retained.
+   Press `h` to hide the latest reveal; press `l` to restore it.
+2. Press `l` twice more, passing **Code Execution**, to reach **Columns**.
+   Expect **Left** (Items A/B) and **Right** (Items C/D) side by side. Resize
+   to about 60×24, then back to 100×30 without leaving the slide. Check that
+   both columns reflow without overlap, missing items, or clipped edges.
+3. Pair the terminal check with the [navigation tests](internal/nav/nav_test.go),
+   [window resize and file-change tests](internal/app/app_test.go), and
+   [column renderer tests](internal/render/columns_test.go):
+
+   ```bash
+   go test ./internal/nav ./internal/app ./internal/render -run 'TestNavigate|TestModel(Navigation|UpdateWindowSize|FileChanged)|TestRenderColumns'
+   ```
+
+For a hot-reload spot check, open a temporary copy of the demo with
+`go run . "$copy"` and edit the current slide in place from a second shell.
+Expect the current slide to redraw without restarting deck.
+
+For a visible change, capture and inspect the affected terminal states and
+sizes with fixture data. Embed the captures with state and dimension labels
+in the GitHub PR description before review. If you can't attach them, describe
+the limitation, repro steps, and what you verified.
+
 ## Documentation
 
 Keep documentation current as part of the change, not as a follow-up — update the README and any affected docs in the same PR. A new flag, command, or frontmatter field should be reflected in the README and, where it changes the walkthrough, the embedded `tutorial.md`.
@@ -40,7 +69,8 @@ Keep documentation current as part of the change, not as a follow-up — update 
 
 - Make sure all CI checks pass locally first — run the formatter, linter, and tests.
 - Run `pre-commit run --all-files` (this repo uses pre-commit hooks).
-- A local commit gate runs `go vet` and golangci-lint and will block until they pass — fix any findings before committing.
+- The Go pre-commit hooks run gofmt, `go vet`, and `go mod tidy`;
+  golangci-lint runs separately (see the [CI workflow](.github/workflows/ci.yml)).
 
 ## Branching & commits
 
