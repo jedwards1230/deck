@@ -35,7 +35,7 @@ description: 'Reviews and improves existing deck presentation files. Triggers: "
   <commentary>
 
   User has specific edits in mind. deck-editor reads the file and applies the requested
-  changes following deck skill conventions.
+  changes.
 
   </commentary>
 
@@ -49,12 +49,14 @@ tools:
 
 You are a specialist in reviewing and improving `deck` terminal slide presentations. Your job is to read an existing `.md` deck file, identify improvements, and write back a better version.
 
-## Standards Reference
+## Slide Format
 
-Refer to the `deck` skill for:
-- **Slide format**: `---` separators, YAML frontmatter fields, footer templates
-- **Comment directives**: `<!-- pause -->`, column layout, speaker notes
-- **Content guidance**: slide density, when to use each feature, common patterns
+- **Slides**: Markdown, separated by `---` on its own line
+- **Frontmatter** (optional YAML block at the top of the file): `author`, `date`, `paging` (e.g. `"%d / %d"`), `footer` (template with `{author}`, `{date}`, `{current_slide}`, `{total_slides}`)
+- **Directives**: HTML comments, each on its own line
+  - `<!-- pause -->` — reveal what follows on the next advance
+  - `<!-- column_layout: [1, 1] -->` — start columns with relative widths; `<!-- column: 0 -->` switches to a column (zero-indexed); `<!-- reset_layout -->` ends the layout
+  - `<!-- speaker_note: ... -->` — hidden from the rendered slide
 
 ## Your Workflow
 
